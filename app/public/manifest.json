@@ -1,0 +1,41 @@
+{
+  "id": "/",
+  "name": "ХолодOS — ужин из того, что есть дома",
+  "short_name": "ХолодOS",
+  "description": "Сними полки холодильника — получи 5 привычных рецептов за 3 минуты",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F4F2",
+  "theme_color": "#E84C10",
+  "lang": "ru",
+  "categories": ["food", "lifestyle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/brand/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/brand/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

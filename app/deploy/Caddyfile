@@ -1,0 +1,16 @@
+# Замени holodos.example.com на свой домен (A-запись должна указывать на IP VPS)
+holodos.example.com {
+    encode zstd gzip
+
+    request_body {
+        max_size 15MB
+    }
+
+    reverse_proxy 127.0.0.1:3000 {
+        transport http {
+            read_timeout 90s
+            write_timeout 90s
+            response_header_timeout 90s
+        }
+    }
+}

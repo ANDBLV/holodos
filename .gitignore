@@ -1,0 +1,41 @@
+# Секреты и локальное окружение
+.env
+.env.*
+!.env.example
+.local-data/
+*.pem
+*.key
+*.p12
+*.keystore
+
+# ОС и редакторы
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.bak
+
+# Node / Next.js / TypeScript
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.vercel/
+*.log
+*.tsbuildinfo
+
+# Python (опциональные скрипты анализа данных)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Android / Mobile (TWA)
+.gradle/
+local.properties
+*.apk
+*.aab
