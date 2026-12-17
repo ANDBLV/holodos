@@ -41,6 +41,7 @@ type AppScreen =
   | "service";
 
 const PROFILE_STORAGE_KEY = "holodos_profile_state_v1";
+const ENFORCE_FREE_SCAN_LIMIT = false; // Безлимитные тестовые прогоны (лимит 3 сканов включается флагом)
 
 interface PersistedProfile {
   dark: boolean;
@@ -190,7 +191,7 @@ export function HolodosApp() {
   }
 
   function startCameraFlow() {
-    if (!profile.isPremium && profile.scansUsed >= 3) {
+    if (ENFORCE_FREE_SCAN_LIMIT && !profile.isPremium && profile.scansUsed >= 3) {
       setServiceKind("paywall");
       setScreen("service");
       emit("paywall_shown", { scans_used: profile.scansUsed });
@@ -309,7 +310,7 @@ export function HolodosApp() {
   }
 
   async function handleDirectGalleryUpload(files: File[]) {
-    if (!profile.isPremium && profile.scansUsed >= 3) {
+    if (ENFORCE_FREE_SCAN_LIMIT && !profile.isPremium && profile.scansUsed >= 3) {
       setServiceKind("paywall");
       setScreen("service");
       emit("paywall_shown", { scans_used: profile.scansUsed });

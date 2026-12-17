@@ -212,12 +212,12 @@ export function ProfileScreen({
               }}
             >
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-bold">Бесплатные сканы</span>
+                <span className="font-bold">Тестовые сканы</span>
                 <span
                   className="font-extrabold f-mono"
-                  style={{ color: "var(--brand-on-soft)" }}
+                  style={{ color: "var(--status-good)" }}
                 >
-                  {usedDisplay} из 3
+                  Безлимит ({scansUsed} пройдено)
                 </span>
               </div>
               <div
