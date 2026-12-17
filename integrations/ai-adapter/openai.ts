@@ -23,6 +23,8 @@ import type {
 } from "./types";
 
 interface OpenAIResponsesPayload {
+  status?: string;
+  incomplete_details?: { reason?: string };
   output_text?: string;
   output?: Array<{
     type?: string;
@@ -39,6 +41,12 @@ interface OpenAIResponsesPayload {
 }
 
 function extractOutputText(data: OpenAIResponsesPayload): string {
+  if (data.status === "incomplete") {
+    const reason = data.incomplete_details?.reason || "unknown";
+    throw new Error(
+      `OpenAI response incomplete (reason: ${reason}, output_tokens: ${data.usage?.output_tokens ?? "?"})`
+    );
+  }
   if (typeof data.output_text === "string" && data.output_text.trim().length > 0) {
     return data.output_text;
   }
@@ -145,7 +153,7 @@ export class OpenAIAIAdapter implements AIProviderAdapter {
             schema: OPENAI_VLM_JSON_SCHEMA.schema,
           },
         },
-        max_output_tokens: 1800,
+        max_output_tokens: 2500,
       },
       options?.timeoutMs ?? 30000
     );
@@ -253,9 +261,9 @@ export class OpenAIAIAdapter implements AIProviderAdapter {
             schema: OPENAI_RECIPES_JSON_SCHEMA.schema,
           },
         },
-        max_output_tokens: 4500,
+        max_output_tokens: 8000,
       },
-      options.timeoutMs ?? (options.modelOverride ? 55000 : 35000)
+      options.timeoutMs ?? (options.modelOverride ? 60000 : 45000)
     );
 
     const rawText = extractOutputText(data);
